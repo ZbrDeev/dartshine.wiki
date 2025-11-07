@@ -1,4 +1,4 @@
-In Dartshine the route is defined by DartshineRoute and for specify yours routes you should override urls with type of List<RouteUrl>. You should pass 3 arguments, the path, the controller and the supported method. You can specify an errorHandler with your custom response.
+In Dartshine, the route is defined by DartshineRoute, and to specify your routes, you should override the URLs with a List type. You need to pass three arguments: the path, the controller, and the supported method. You can also specify an error handler with your custom response.
 
 ## Example
 
