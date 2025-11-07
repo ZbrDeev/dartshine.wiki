@@ -1,6 +1,6 @@
 To receive requests and send responses, you should use a Controller. Dartshine provides a class called DartshineController with five methods: GET, POST, PUT, DELETE, and PATCH.
 
-### Example
+## Example
 You can do it this way:
 
 ```dart
