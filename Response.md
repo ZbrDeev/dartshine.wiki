@@ -1,4 +1,4 @@
-Dartshine provide you Response class, you can send 6 types of data (HMTL, JSON, text, status, redirect and custom data). You should provide a valid status for each data types (except redirect), valid data for HTML, JSON, text and custom data and the headers can be null.
+Dartshine provides you with a Response class. You can send 6 types of data (HTML, JSON, text, status, redirect, and custom data). You should provide a valid status for each type of data (except for redirect), valid data for HTML, JSON, text, and custom data, and the headers can be null.
 
 ## Example 
 
