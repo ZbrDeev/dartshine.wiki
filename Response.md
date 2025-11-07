@@ -1,5 +1,7 @@
 Dartshine provide you Response class, you can send 6 types of data (HMTL, JSON, text, status, redirect and custom data). You should provide a valid status for each data types (except redirect), valid data for HTML, JSON, text and custom data and the headers can be null.
 
+## Example 
+
 ```dart
 // For sending HTML:
 Response.html(status: Status.ok, body: Template(path: "path/to/html").render(), headers: {"token": "my_token"});
