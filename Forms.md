@@ -34,6 +34,27 @@ class Testation extends DartshineForms {
 }
 ```
 
+### Pass the form to the template
+You can pass the form to your template.
+
+```dart
+MyForm form = MyForm();
+Template("path/to/html").render(variableList: {"my_form": form});
+```
+
+### Creating form and validate
+You can use your form as a variable, validate it, and access the value directly.
+
+```dart
+MyForm form = MyForm();
+
+if (form.isValid()){
+  print("the form is valid");
+} else {
+  print("the form is not valid");
+}
+```
+
 ### Custom check function
 You can define your own check function with your custom error handling. If the result is good, you should return a null value; if the result is wrong, you should return your own error message like this:
 
