@@ -6,7 +6,6 @@ void run() async {
   Server server =
       Server(port: 8000, routes: Routes(), orms: Orms(), middleware: Middleware(), debug: false);
 
-  Server(routes: Routes(), orms: Orms(), middleware: Middleware());
   await server.run();
 }
 ```
