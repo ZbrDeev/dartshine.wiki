@@ -3,7 +3,11 @@ Dartshine provides you with a powerful template engine, featuring command tags a
 ## Example
 ```dart
 Map<String, dynamic> user = {"name": "John Doe", "username": "john_doe_42", "age": 33};
-Template(path: "path/to/html").render(variableList: {"user": user, "random_value": [3, 4, 3], "name": "Dartshine"};
+Template(path: "path/to/html").render(variableList: {
+ "user": user,
+ "random_value": [3, 4, 3], 
+ "name": "Dartshine"
+};
 ```
 
 ### Command balise
