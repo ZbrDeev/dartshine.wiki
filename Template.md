@@ -50,4 +50,42 @@ The string value is used only in command tags.
 ```
 
 #### Variable
-To 
+You can use it everywhere, in command tags or variable tags.
+
+```
+<# if age >= 50 #>
+ <p>You are old</p>
+<# endif #>
+
+<p>You are <$ age $> years old</p>
+```
+
+#### Member expression
+You can use it everywhere, in command tags or variable tags.
+
+```
+<# if user.age >= 50 #>
+ <p>You are old</p>
+<# endif #>
+
+<p>You are <$ user.age $> years old</p>
+```
+
+#### Member expression
+You can use it everywhere, in command tags or variable tags.
+
+```
+<# if age[1] >= 50 #>
+ <p>You are old</p>
+<# endif #>
+
+<p>You are <$ age[1] $> years old</p>
+```
+
+#### Multiple expression
+You can use multiple expressions, for example, multiple members, then array expressions, or vice versa.
+
+```
+<$ user[1].info.name $>
+<$ post.image[0].name $>
+```
