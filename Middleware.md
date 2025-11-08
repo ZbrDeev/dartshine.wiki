@@ -38,7 +38,7 @@ The return type is Future<Response> and you should return a Response that can be
 
 The return type is `Future<Response>`, and you should return a `Response`, which can be your custom response (if there is an error or something else) or the next function. There are only 2 parameters: `HttpRequest` and `MiddlewareNextFunction`. The function should be asynchronous.
 
-### Built-in middleware
+## Built-in middleware
 Each built-in middleware needs a specific space in the middlewares array:
 
 - **DartshineCsrf** should be placed at the end of the array.
