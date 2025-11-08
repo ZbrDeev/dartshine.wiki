@@ -4,6 +4,14 @@ Dartshine provides you with multiple types of forms: TextField, MailField, Passw
 To use it, you should create a class that extends from DartshineForms like this:
 
 ```dart
+String? checkSpace(String name) {
+  if (name.split(" ").length < 2) {
+    return "Please enter your first and last name.";
+  }
+
+  return null;
+}
+
 class Testation extends DartshineForms {
   @override
   Map<String, Field> get fields => {
@@ -23,5 +31,18 @@ class Testation extends DartshineForms {
         'sick': BooleanField(checked: false),
         'cv': FileField(uploadTo: 'profil/cv')
       };
+}
+```
+
+### Custom check function
+You can define your own check function with your custom error handling. If the result is good, you should return a null value; if the result is wrong, you should return your own error message like this:
+
+```dart
+String? checkSpace(String name) {
+  if (name.split(" ").length < 2) {
+    return "Please enter your first and last name."; // here, if it's false, we return the error message
+  }
+
+  return null; // Everything is fine here. We return null.
 }
 ```
