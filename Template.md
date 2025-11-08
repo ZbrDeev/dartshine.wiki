@@ -27,6 +27,27 @@ You can use a for-in loop with a list. The for-in loop should be ended with an e
 ```
 
 ### Value
-There is 5 value types in Dartshine template: integer value, string value, variable value, member expression and array expression.
+There is 5 value types in Dartshine template: integer value, string value, variable, member expression and array expression.
+Integer and string value is used only in command tags.
+If you want to use variable, member or array expression.
 
-#### 
+#### Integer value
+The integer value is used only in command tags.
+
+```
+<# if user.age > 18 #>
+ <p>You are major</p>
+<# endif #>
+```
+
+#### String value
+The string value is used only in command tags.
+
+```
+<# if user.name == "ZbrDeev" #>
+ <p>You are back</p>
+<# endif #>
+```
+
+#### Variable
+To 
