@@ -39,7 +39,7 @@ You can pass the form to your template.
 
 ```dart
 MyForm form = MyForm();
-Template("path/to/html").render(variableList: {"my_form": form});
+Template(path: "path/to/html").render(variableList: {"my_form": form});
 ```
 
 ### Creating form and validate
