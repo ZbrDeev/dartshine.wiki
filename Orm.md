@@ -90,4 +90,14 @@ After you call the `delete()` method, you can call the `where` method and `retur
 await users.delete().where(query: "username = ?", data: ["john_doe"]).execute();
 ```
 
+### Update
+After you call the `update()` method, you should set the value using the `set` method. After that, you can use the `where`, `orderBy`, and `returning` methods. Once you have done that, you can call the three main methods: `execute`, `fetchOne`, and `fetchAll`.
+
+```dart
+await users.update()
+.set("name", "Johnny Doe")
+.set("age", 27)
+.execute();
+```
+
 ## SQL clause
