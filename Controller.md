@@ -6,7 +6,7 @@ You can do it this way:
 ```dart
 class MyController extends DartshineController {
     @override
-    Future<Response> get(HttpRequest request){
+    Future<Response> get(HttpRequest request) async {
         print(request.headers);
         
         return Response.text(status: Status.ok, body: "Hello from Dartshine!");
