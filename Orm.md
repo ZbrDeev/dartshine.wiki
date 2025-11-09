@@ -101,3 +101,74 @@ await users.update()
 ```
 
 ## SQL clause
+This section defines how to use each SQL clause.
+
+### Count
+Count is used to count how many data entries are in the table. You should specify a column, and if you want, you can set the distinct option to true.
+
+```dart
+await users.get().count(column: "*", distinct: true); // All is defined with '*'
+await users.get().count(column: "id");
+await users.get().where(query: "id = ?", data: [id]).count(column: "*");
+```
+
+### Execute
+You can execute SQL statements without receiving the results.
+
+```dart
+await users.insert().value("username", "john").execute();
+```
+
+### FetchOne
+With this method, you can receive only the first result.
+
+```dart
+Map<String, dynamic> result = await users.get().all().fetchOne();
+```
+
+### FetchAll
+With this method, you can receive all results.
+
+```dart
+List<Map<String, dynamic>> results = await users.get().all().fetchAll();
+```
+
+### Where
+To use this, you should pass a SQL query along with optional data parameters. The query should be in SQL format. Replace all dynamic data with '?' and pass the dynamic values into the data parameter.
+
+```dart
+await users.get().all().where(query: "id = ? AND username = ?", data: [user.id, user.username]).fetchOne();
+```
+
+### OrderBy
+You should use `orderBy` with the same SQL syntax as `where`.
+
+```dart
+await users.get().all().orderBy("id DESC").fetchAll();
+```
+
+### Returning
+If you want to return some values after running the command, you should use the `returning` clause and specify the columns that you want to return.
+
+```dart
+await users
+ .insert()
+ .value("username", form.values["username"]!)
+ .returning(["id", "username", "age"]).fetchOne();
+```
+
+### All and Column
+You can specify which column you want to get: `all` if you want all columns, or `column` if you want a specific column.
+
+```dart
+await users.get().all().fetchOne();
+await users.get().column(["id", "age", "username"]).fetchOne();
+```
+
+### Pagination
+If you want to use pagination, you can call the `pagination` method and specify the limit and the offset.
+
+```dart
+await users.get().all().pagination(limit: 10).fetchAll();
+await users.get().all().pagination(limit: 10, offset: 20).fetchAll();
+```
