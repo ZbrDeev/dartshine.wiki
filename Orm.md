@@ -1,1 +1,93 @@
-Dartshine provide you a complete orm with sqlite and postgresql support. Fields support are: ForeignKeyOrmField, IntegerOrmField, FloatOrmField, CharOrmField, TextOrmField, BooleanOrmField, DateTimeOrmField and DateOrmField.
+Dartshine provides you with a complete ORM with SQLite and PostgreSQL support. The supported fields are: ForeignKeyOrmField, IntegerOrmField, FloatOrmField, CharOrmField, TextOrmField, BooleanOrmField, DateTimeOrmField, and DateOrmField.
+
+## Orm
+You can create a table using the Orm class. To do this, you should create a variable of the Orm type, then specify the table name and fields.
+
+```dart
+Orm users = Orm(tableName: 'users', fields: [
+  CharOrmField(fieldName: 'username', unique: true, nullable: false),
+  CharOrmField(fieldName: 'name', nullable: false),
+  TextOrmField(fieldName: 'email', unique: true, nullable: false),
+  CharOrmField(fieldName: 'password', nullable: false),
+  TextOrmField(fieldName: 'bio'),
+  DateTimeOrmField(fieldName: 'created_at', autoNow: true),
+  TextOrmField(fieldName: 'avatar'),
+  TextOrmField(fieldName: 'banner'),
+]);
+```
+
+## DartshineOrm 
+To create an ORM, you should first create a class that extends DartshineOrm and configure which database you want to use along with the necessary information.
+
+### SQLite
+```dart
+class Orms extends DartshineOrm {
+  @override
+  DbType get type => DbType.sqlite;
+
+  @override
+  String get name => 'mydatabase.db';
+
+  @override
+  List<Orm> get orms => [users];
+}
+```
+
+### PostgreSQL
+```dart
+class Test extends DartshineOrm {
+  @override
+  DbType get type => DbType.postgresql;
+
+  @override
+  String get host => 'localhost';
+
+  @override
+  String get database => 'my_db';
+
+  @override
+  String get username => 'username';
+
+  @override
+  String get password => 'mypassword';
+
+  @override
+  int get port => 5432;
+
+  @override
+  List<Orm> get orms => [users];
+}
+```
+
+## SQL Command
+There are 4 major commands: Get, Insert, Delete, and Update.
+REMARK: All methods are asynchronous.
+
+### Get
+After you call the `get()` method, you should call either `all` or `column` method, then you can use clauses like `where`, `orderBy`, and `pagination`. After doing that, you can call three major results: `count`, `fetchOne`, and `fetchAll`.
+
+```dart
+await users.get().all().where(query: "id = ?", data: [id]).fetchAll();
+```
+
+### Insert
+After you call the `insert()` method, you should add the value with the `value` method. Then, if you want to return some value, you can call the `returning` method. After doing that, you can call three main methods: `execute`, `fetchOne`, and `fetchAll`.
+
+```dart
+await users.insert()
+.value("username", "john_doe")
+.value("name", "John Doe")
+.value("email", "john@test.com")
+.value("password", "password")
+.value("age", 32)
+.returning(["id"]).fetchOne();
+```
+
+### Delete
+After you call the `delete()` method, you can call the `where` method and `returning` a value if you want to receive some value after deleting. After doing that, you can call three main methods: `execute`, `fetchOne`, and `fetchAll`.
+
+```dart
+await users.delete().where(query: "username = ?", data: ["john_doe"]).execute();
+```
+
+## SQL clause
